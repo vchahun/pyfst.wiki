@@ -10,9 +10,10 @@ Additionaly, to get around the lack of templates in Python, the Cython code (\*.
 
 The steps to run to produce after modifying the code are:
 ```bash
-cat types.yml fst.pyx.tpl | mustache > fst.pyx
-cat types.yml cfst.pxd.tpl | mustache > cfst.pxd
-cython --cplus fst.pyx
+cd fst
+cat types.yml _fst.pyx.tpl | mustache > _fst.pyx
+cat types.yml libfst.pxd.tpl | mustache > libfst.pxd
+cython --cplus _fst.pyx
 ```
 
 ## TODO list
@@ -22,7 +23,6 @@ pyfst is not a complete wrapper of the OpenFST API.
 On the short term, here are operations which could be added:
 - StateMap
 - Closure with CLOSURE_PLUS
-- Connect
 - Decode / Encode
 - EpsNormalize
 - Push
