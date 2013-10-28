@@ -16,6 +16,26 @@ cat types.yml libfst.pxd.tpl | mustache > libfst.pxd
 cython --cplus _fst.pyx
 ```
 
+## Notes
+
+If you do not have OpenFST in your system path,
+you need to specify for the compiler where are the OpenFST headers
+and shared libraries. One possible solution is described below.
+```bash
+export FSTDIR=/your/path/to/fst/dir/containing/include/and/lib
+export CPLUS_INCLUDE_PATH=$FSTDIR/include:$CPLUS_INCLUDE_PATH
+export LIBRARY_PATH=$FSTDIR/lib:$FSTDIR/lib/fst:$LIBRARY_PATH
+# This is necessary for using the library not the compilation itself
+export LD_LIBRARY_PATH=$FSTDIR/lib:$FSTDIR/lib/fst:$LIBRARY_PATH:$LD_LIBRARY_PATH
+pushd fst  # Directory with Cython and Python code
+cat types.yml _fst.pyx.tpl | mustache > _fst.pyx
+cat types.yml libfst.pxd.tpl | mustache > libfst.pxd
+cython --cplus _fst.pyx
+popd # back to setup.py directory
+# Creates _fst.so which you can access by importing fst
+python setup.py build_ext --inplace
+python -c "import fst"
+```
 ## TODO list
 
 pyfst is not a complete wrapper of the OpenFST API.
