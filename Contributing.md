@@ -6,7 +6,7 @@ Contributions to pyfst are welcome!
 
 To allow easy installation, the setup.py script does not require Cython and compiles the extension directly from the fst.cpp file.
 
-Additionaly, to get around the lack of templates in Python, the Cython code (\*.{pyx,pxd}) is itself generated from a templated version (\*.tpl) of the code using [mustache](http://mustache.github.com).
+Additionaly, to get around the lack of templates in Python, the Cython code (\*.{pyx,pxd}) is itself generated from a templated version (\*.tpl) of the code using [mustache](http://mustache.github.com) (using the commandline tool distributed with the Ruby implementation of mustache).
 
 The steps to run to produce after modifying the code are:
 ```bash
