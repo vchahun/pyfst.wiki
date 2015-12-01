@@ -11,8 +11,8 @@ Additionaly, to get around the lack of templates in Python, the Cython code (\*.
 The steps to run to produce after modifying the code are:
 ```bash
 cd fst
-cat types.yml _fst.pyx.tpl | mustache > _fst.pyx
-cat types.yml libfst.pxd.tpl | mustache > libfst.pxd
+cat types.yml | mustache - _fst.pyx.tpl > _fst.pyx
+cat types.yml | mustache - libfst.pxd.tpl > libfst.pxd
 cython --cplus _fst.pyx
 ```
 
@@ -28,8 +28,8 @@ export LIBRARY_PATH=$FSTDIR/lib:$FSTDIR/lib/fst:$LIBRARY_PATH
 # This is necessary for using the library not the compilation itself
 export LD_LIBRARY_PATH=$FSTDIR/lib:$FSTDIR/lib/fst:$LIBRARY_PATH:$LD_LIBRARY_PATH
 pushd fst  # Directory with Cython and Python code
-cat types.yml _fst.pyx.tpl | mustache > _fst.pyx
-cat types.yml libfst.pxd.tpl | mustache > libfst.pxd
+cat types.yml | mustache - _fst.pyx.tpl > _fst.pyx
+cat types.yml | mustache - libfst.pxd.tpl > libfst.pxd
 cython --cplus _fst.pyx
 popd # back to setup.py directory
 # Creates _fst.so which you can access by importing fst
